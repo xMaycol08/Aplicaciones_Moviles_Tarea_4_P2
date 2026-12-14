@@ -18,10 +18,15 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     private TextView txtSaldo;
+    private TextView txtIngresos;
+    private TextView txtGastos;
     private EditText edtMonto;
     private Button btnIngreso;
     private Button btnGasto;
+    private Button btnReiniciar;
     private float saldo;
+    private float totalIngresos;
+    private float totalGastos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,15 +42,20 @@ public class MainActivity extends AppCompatActivity {
 
         // Mapear los objetos de la vista
         txtSaldo = findViewById(R.id.txtSaldo);
+        txtIngresos = findViewById(R.id.txtIngresos);
+        txtGastos = findViewById(R.id.txtGastos);
         edtMonto = findViewById(R.id.edtMonto);
         btnIngreso = findViewById(R.id.btnIngreso);
         btnGasto = findViewById(R.id.btnGasto);
+        btnReiniciar = findViewById(R.id.btnReiniciar);
 
         // Recuperar el saldo guardado
         SharedPreferences preferencias =
                 getSharedPreferences("datos_widget", MODE_PRIVATE);
 
         saldo = preferencias.getFloat("saldo", 0f);
+        totalIngresos = preferencias.getFloat("total_ingresos", 0f);
+        totalGastos = preferencias.getFloat("total_gastos", 0f);
 
         mostrarSaldo();
 
@@ -62,10 +72,12 @@ public class MainActivity extends AppCompatActivity {
 
             // Sumar el ingreso al saldo
             saldo += monto;
+            totalIngresos += monto;
 
             // Guardar en SharedPreferences
             preferencias.edit()
                     .putFloat("saldo", saldo)
+                    .putFloat("total_ingresos", totalIngresos)
                     .apply();
 
             // Limpiar el campo de monto
@@ -90,10 +102,12 @@ public class MainActivity extends AppCompatActivity {
 
             // Restar el gasto del saldo
             saldo -= monto;
+            totalGastos += monto;
 
             // Guardar en SharedPreferences
             preferencias.edit()
                     .putFloat("saldo", saldo)
+                    .putFloat("total_gastos", totalGastos)
                     .apply();
 
             // Limpiar el campo de monto
@@ -103,6 +117,23 @@ public class MainActivity extends AppCompatActivity {
 
             // Actualizar los widgets instalados
             actualizarWidgets();
+        });
+
+        btnReiniciar.setOnClickListener(v -> {
+            saldo = 0f;
+            totalIngresos = 0f;
+            totalGastos = 0f;
+            edtMonto.setText("");
+
+            preferencias.edit()
+                    .putFloat("saldo", saldo)
+                    .putFloat("total_ingresos", totalIngresos)
+                    .putFloat("total_gastos", totalGastos)
+                    .apply();
+
+            mostrarSaldo();
+            actualizarWidgets();
+            Toast.makeText(this, "Valores reiniciados", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -125,6 +156,12 @@ public class MainActivity extends AppCompatActivity {
     private void mostrarSaldo() {
         txtSaldo.setText(
                 "Saldo: $" + String.format("%.2f", saldo)
+        );
+        txtIngresos.setText(
+                "Ingresos: $" + String.format("%.2f", totalIngresos)
+        );
+        txtGastos.setText(
+                "Gastos: $" + String.format("%.2f", totalGastos)
         );
     }
 

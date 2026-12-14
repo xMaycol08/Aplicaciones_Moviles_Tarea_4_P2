@@ -35,6 +35,8 @@ public class GastosWidget extends AppWidgetProvider {
                 );
 
         float saldo = preferencias.getFloat("saldo", 0f);
+        float totalIngresos = preferencias.getFloat("total_ingresos", 0f);
+        float totalGastos = preferencias.getFloat("total_gastos", 0f);
 
         // Construir el widget
         RemoteViews views = new RemoteViews(
@@ -46,6 +48,14 @@ public class GastosWidget extends AppWidgetProvider {
         views.setTextViewText(
                 R.id.txtSaldoWidget,
                 "Saldo: $" + String.format("%.2f", saldo)
+        );
+        views.setTextViewText(
+                R.id.txtIngresosWidget,
+                "Ingresos: $" + String.format("%.2f", totalIngresos)
+        );
+        views.setTextViewText(
+                R.id.txtGastosWidget,
+                "Gastos: $" + String.format("%.2f", totalGastos)
         );
 
         // Abrir la aplicación
