@@ -1,66 +1,150 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:background="@color/fondo_gastos"
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/txtSaldo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Saldo: $0.00"
-        android:textSize="24sp"
-        android:textColor="#1E3A8A"
-        android:gravity="center" />
-
-    <TextView
-        android:id="@+id/txtIngresos"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Ingresos: $0.00"
-        android:textSize="16sp"
-        android:textColor="#1E3A8A" />
-
-    <TextView
-        android:id="@+id/txtGastos"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Gastos: $0.00"
-        android:textSize="16sp"
-        android:textColor="#1E3A8A" />
-
-    <EditText
-        android:id="@+id/edtMonto"
+    <!-- Organizar el contenido principal con márgenes propios del área segura -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="Monto"
-        android:inputType="numberDecimal" />
+        android:layout_height="match_parent"
+        android:gravity="top"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <Button
-        android:id="@+id/btnIngreso"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Registrar ingreso"
-        android:layout_marginTop="16dp" />
+        <!-- Identificar la pantalla y su propósito -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CONTROL DE GASTOS"
+            android:textColor="@color/verde_principal_gastos"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-    <Button
-        android:id="@+id/btnGasto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Registrar gasto"
-        android:layout_marginTop="8dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Registra tus ingresos y gastos"
+            android:textColor="@color/texto_secundario_gastos"
+            android:textSize="14sp" />
 
-    <Button
-        android:id="@+id/btnReiniciar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Reiniciar"
-        android:layout_marginTop="8dp" />
+        <!-- Resumir el saldo y los movimientos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@color/superficie_gastos"
+            android:orientation="vertical"
+            android:padding="18dp">
 
+            <TextView
+                android:id="@+id/txtSaldo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Saldo: $0.00"
+                android:textColor="@color/verde_principal_gastos"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtIngresos"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ingresos: $0.00"
+                    android:textColor="@color/verde_ingresos"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtGastos"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Gastos: $0.00"
+                    android:textColor="@color/rojo_gastos"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Ingresar el monto del movimiento -->
+        <EditText
+            android:id="@+id/edtMonto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@color/superficie_gastos"
+            android:hint="Monto"
+            android:inputType="numberDecimal"
+            android:padding="14dp"
+            android:textColor="@color/texto_principal_gastos"
+            android:textColorHint="@color/texto_secundario_gastos"
+            android:textSize="16sp" />
+
+        <!-- Registrar ingresos y gastos con colores diferenciados -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnIngreso"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@color/verde_ingresos"
+                android:padding="12dp"
+                app:backgroundTint="@color/verde_ingresos"
+                android:text="Registrar ingreso"
+                android:textColor="@color/blanco_gastos"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGasto"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@color/rojo_gastos"
+                android:padding="12dp"
+                app:backgroundTint="@color/rojo_gastos"
+                android:text="Registrar gasto"
+                android:textColor="@color/blanco_gastos"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Reiniciar los valores registrados -->
+        <Button
+            android:id="@+id/btnReiniciar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/neutral_gastos"
+            android:padding="10dp"
+            app:backgroundTint="@color/neutral_gastos"
+            android:text="Reiniciar valores"
+            android:textColor="@color/blanco_gastos"
+            android:textSize="14sp" />
+
+    </LinearLayout>
 </LinearLayout>

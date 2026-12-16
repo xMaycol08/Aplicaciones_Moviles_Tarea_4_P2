@@ -2,4 +2,17 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="fondo_gastos">#F3F6F2</color>
+    <color name="superficie_gastos">#FFFFFFFF</color>
+    <color name="texto_principal_gastos">#26332B</color>
+    <color name="texto_secundario_gastos">#66756C</color>
+    <color name="verde_principal_gastos">#1B5E20</color>
+    <color name="verde_ingresos">#2E7D32</color>
+    <color name="rojo_gastos">#C62828</color>
+    <color name="neutral_gastos">#546E7A</color>
+    <color name="verde_widget_gastos">#174A35</color>
+    <color name="verde_boton_widget">#2E7D32</color>
+    <color name="verde_claro_gastos">#A5D6A7</color>
+    <color name="rojo_claro_gastos">#FFAB91</color>
+    <color name="blanco_gastos">#FFFFFFFF</color>
 </resources>
